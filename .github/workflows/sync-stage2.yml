@@ -1,0 +1,26 @@
+name: Sync Stage 2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply Stage 2 files
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/stage2.tar.gz "https://tmpfiles.org/dl/1797378600.3dd017a430b396c9/w5A5ryxWMpwv/stage2-files.tar.gz"
+          echo "9e770e8cacc2b33702ff33c34a679281de3ad90a48711e1c3f84cb5668b09200  /tmp/stage2.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/stage2.tar.gz -C .
+          rm -f app/src/main/java/com/scorpy/app/ui/main/NearbyPlaceholderScreen.kt app/src/main/res/drawable/ic_launcher_foreground.xml
+          chmod +x gradlew
+          git rm -q .github/workflows/sync-stage2.yml
+          git config user.name "DonKing1122"
+          git config user.email "111532917+DonKing1122@users.noreply.github.com"
+          git add -A
+          git commit -m "Stage 2: Nearby Connections, live nearby list and new app icon"
+          git push origin HEAD:main
