@@ -1,0 +1,35 @@
+name: Bootstrap Gradle wrapper jar
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  wrapper-jar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Gradle wrapper jar
+        run: |
+          set -e
+          jar=gradle/wrapper/gradle-wrapper.jar
+          if [ ! -s "$jar" ]; then
+            curl -fsSL -o "$jar" https://raw.githubusercontent.com/gradle/gradle/v9.6.0/gradle/wrapper/gradle-wrapper.jar
+          fi
+          test -s "$jar"
+          sha1sum "$jar"
+      - name: Commit wrapper jar
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gradle/wrapper/gradle-wrapper.jar
+          if git diff --cached --quiet; then
+            echo "Wrapper jar is already committed"
+            exit 0
+          fi
+          git commit -m "Add Gradle wrapper jar"
+          git push
