@@ -56,11 +56,7 @@ fun EmptyChatsIllustration(modifier: Modifier = Modifier) {
         ) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    ScorpyMark(
-                        modifier = Modifier.size(46.dp),
-                        tint = scheme.onPrimaryContainer,
-                        accent = scheme.tertiary,
-                    )
+                    ScorpyMark(modifier = Modifier.size(46.dp))
                     Spacer(Modifier.width(14.dp))
                     TypingDots(
                         dotSize = 8.dp,

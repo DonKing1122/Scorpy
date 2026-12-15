@@ -263,11 +263,7 @@ fun ScorpyMarkBadge(
             modifier = Modifier.fillMaxWidth().heightIn(min = size.dp),
             contentAlignment = Alignment.Center,
         ) {
-            ScorpyMark(
-                modifier = Modifier.size((size * 0.62f).dp),
-                tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                accent = MaterialTheme.colorScheme.tertiary,
-            )
+            ScorpyMark(modifier = Modifier.size((size * 0.62f).dp))
         }
     }
 }

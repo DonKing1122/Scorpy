@@ -57,6 +57,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.scorpy.app.R
+import com.scorpy.app.ui.nearby.NearbyScreen
 import com.scorpy.app.ui.settings.SettingsScreen
 
 enum class MainTab(
@@ -122,7 +123,7 @@ fun MainShell() {
             popEnterTransition = { fadeIn(tween(240)) },
             popExitTransition = { fadeOut(tween(160)) },
         ) {
-            composable(MainTab.NEARBY.route) { NearbyPlaceholderScreen() }
+            composable(MainTab.NEARBY.route) { NearbyScreen() }
             composable(MainTab.CHATS.route) { ChatsPlaceholderScreen() }
             composable(MainTab.SETTINGS.route) { SettingsScreen() }
         }

@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.Settings
 import androidx.core.content.ContextCompat
+import com.scorpy.app.domain.nearby.NearbyPrerequisite
 
 fun Context.hasAllPermissions(permissions: List<String>): Boolean =
     permissions.all { permission ->
@@ -21,4 +22,16 @@ fun Context.openAppSettings() {
         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }
     startActivity(intent)
+}
+
+/** Opens the matching system page so the user can switch on a radio or location needed by Nearby. */
+fun Context.openNearbyPrerequisiteSettings(prerequisite: NearbyPrerequisite) {
+    val action = when (prerequisite) {
+        NearbyPrerequisite.BLUETOOTH_OFF -> Settings.ACTION_BLUETOOTH_SETTINGS
+        NearbyPrerequisite.WIFI_OFF -> Settings.ACTION_WIFI_SETTINGS
+        NearbyPrerequisite.LOCATION_OFF -> Settings.ACTION_LOCATION_SOURCE_SETTINGS
+    }
+    runCatching {
+        startActivity(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
 }

@@ -66,11 +66,7 @@ fun WelcomeScreen(onStart: () -> Unit) {
                     contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        ScorpyMark(
-                            modifier = Modifier.size(25.dp),
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                            accent = MaterialTheme.colorScheme.tertiary,
-                        )
+                        ScorpyMark(modifier = Modifier.size(25.dp))
                     }
                 }
                 Spacer(Modifier.width(10.dp))

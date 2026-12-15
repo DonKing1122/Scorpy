@@ -7,9 +7,13 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStoreFile
 import com.scorpy.app.data.chat.NoOpChatHistoryRepository
 import com.scorpy.app.data.locale.AppCompatLocaleManager
+import com.scorpy.app.data.nearby.GmsNearbyTransport
+import com.scorpy.app.data.nearby.NearbyRepositoryImpl
+import com.scorpy.app.data.nearby.NearbyTransport
 import com.scorpy.app.data.settings.SettingsRepositoryImpl
 import com.scorpy.app.domain.chat.ChatHistoryRepository
 import com.scorpy.app.domain.locale.AppLocaleManager
+import com.scorpy.app.domain.nearby.NearbyRepository
 import com.scorpy.app.domain.repository.SettingsRepository
 import dagger.Module
 import dagger.Provides
@@ -41,4 +45,12 @@ object AppModule {
     @Provides
     @Singleton
     fun provideLocaleManager(impl: AppCompatLocaleManager): AppLocaleManager = impl
+
+    @Provides
+    @Singleton
+    fun provideNearbyTransport(impl: GmsNearbyTransport): NearbyTransport = impl
+
+    @Provides
+    @Singleton
+    fun provideNearbyRepository(impl: NearbyRepositoryImpl): NearbyRepository = impl
 }

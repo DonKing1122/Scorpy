@@ -95,16 +95,69 @@
 
     <!-- Stage placeholders -->
     <string name="placeholder_next_stage">Next stage</string>
-    <string name="nearby_placeholder_headline">People nearby will appear here</string>
-    <string name="nearby_placeholder_body">Discovery over Bluetooth and Wi-Fi Direct, plus connection requests, are coming in the next stage.</string>
-    <string name="nearby_chip_bluetooth">Bluetooth</string>
-    <string name="nearby_chip_wifi">Wi-Fi Direct</string>
-    <string name="nearby_chip_offline">No internet</string>
     <string name="chats_placeholder_headline">Your chats will appear here</string>
     <string name="chats_placeholder_body">After your first connection, conversations are saved on this device. History stays available even when the other person is out of range.</string>
     <string name="chats_chip_local">Local history</string>
     <string name="chats_chip_reconnect">Auto-reconnect</string>
     <string name="chats_chip_voice">Voice calls</string>
+
+    <!-- Nearby -->
+    <string name="nearby_status_permission">Access needed</string>
+    <string name="nearby_status_setup">Setup needed</string>
+    <string name="nearby_status_starting">Starting…</string>
+    <string name="nearby_status_searching">Searching</string>
+    <string name="nearby_status_paused">Paused</string>
+    <string name="nearby_status_error">Not running</string>
+    <string name="nearby_status_connected">Connected</string>
+    <string name="nearby_status_available">Nearby</string>
+    <string name="nearby_status_connecting">Sending request…</string>
+    <string name="nearby_subtitle_permission">Allow nearby access to start searching</string>
+    <string name="nearby_subtitle_setup">Turn on the switches below to start searching</string>
+    <string name="nearby_subtitle_starting">Getting ready…</string>
+    <string name="nearby_subtitle_searching">You are visible to people nearby</string>
+    <string name="nearby_subtitle_paused">Nearby search is paused</string>
+    <string name="nearby_subtitle_error">Search is not running. Try again.</string>
+    <string name="nearby_permission_title">Allow nearby access</string>
+    <string name="nearby_permission_body">Scorpy needs access to nearby devices to find people over Bluetooth and Wi-Fi Direct. No internet is used.</string>
+    <string name="nearby_permission_denied">Access was not granted. Allow it in settings, or try again.</string>
+    <string name="nearby_permission_allow">Allow access</string>
+    <string name="nearby_permission_try_again">Try again</string>
+    <string name="nearby_prereq_title">Turn on wireless switches</string>
+    <string name="nearby_prereq_body">Scorpy can search only when these are on:</string>
+    <string name="nearby_prereq_bluetooth">Bluetooth</string>
+    <string name="nearby_prereq_wifi">Wi-Fi</string>
+    <string name="nearby_prereq_location">Location</string>
+    <string name="nearby_prereq_open">Open</string>
+    <string name="nearby_error_title">Could not start searching</string>
+    <string name="nearby_error_body">Check nearby access, Bluetooth and Wi-Fi, then try again.</string>
+    <string name="nearby_retry">Try again</string>
+    <string name="nearby_people_title">People nearby</string>
+    <string name="nearby_pending_title">Requests</string>
+    <string name="nearby_connected_title">Connected</string>
+    <string name="nearby_empty_title">Looking for people nearby</string>
+    <string name="nearby_empty_body">Open Scorpy on another phone. Keep both devices unlocked and close to each other.</string>
+    <string name="nearby_connect_action">Connect</string>
+    <string name="nearby_cd_connect">Connect to %1$s</string>
+    <string name="nearby_cd_disconnect">Disconnect from %1$s</string>
+    <string name="nearby_row_waiting">Waiting for confirmation</string>
+    <string name="nearby_row_confirming">Confirming connection…</string>
+    <string name="nearby_row_wants_to_connect">Wants to connect</string>
+    <string name="nearby_request_title_incoming">Connection request</string>
+    <string name="nearby_request_title_outgoing">Confirm connection</string>
+    <string name="nearby_request_body_incoming">%1$s wants to connect.</string>
+    <string name="nearby_request_body_outgoing">Confirm the connection with %1$s on both devices.</string>
+    <string name="nearby_request_code_label">Security code</string>
+    <string name="nearby_request_code_hint">Check that the other device shows the same code. Accept only if it matches.</string>
+    <string name="nearby_request_accept">Accept</string>
+    <string name="nearby_request_decline">Decline</string>
+    <string name="nearby_event_connected">Connected to %1$s</string>
+    <string name="nearby_event_disconnected">Disconnected from %1$s</string>
+    <string name="nearby_event_declined">%1$s declined the connection</string>
+    <string name="nearby_event_failed">Could not connect to %1$s</string>
+    <string name="nearby_event_failed_generic">Could not connect</string>
+    <string name="nearby_event_request_failed">Could not send a request to %1$s</string>
+    <string name="nearby_event_accept_failed">Could not accept the request from %1$s</string>
+    <string name="nearby_event_start_failed">Could not start nearby search</string>
 
     <!-- Settings -->
     <string name="settings_title">Settings</string>

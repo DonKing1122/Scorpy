@@ -95,16 +95,69 @@
 
     <!-- Stage placeholders -->
     <string name="placeholder_next_stage">Следующий этап</string>
-    <string name="nearby_placeholder_headline">Люди рядом появятся здесь</string>
-    <string name="nearby_placeholder_body">Поиск через Bluetooth и Wi-Fi Direct и запросы на подключение появятся на следующем этапе.</string>
-    <string name="nearby_chip_bluetooth">Bluetooth</string>
-    <string name="nearby_chip_wifi">Wi-Fi Direct</string>
-    <string name="nearby_chip_offline">Без интернета</string>
     <string name="chats_placeholder_headline">Здесь появятся ваши переписки</string>
     <string name="chats_placeholder_body">После первого подключения диалоги сохранятся на устройстве. История останется доступной, даже когда собеседник не рядом.</string>
     <string name="chats_chip_local">Локальная история</string>
     <string name="chats_chip_reconnect">Автоподключение</string>
     <string name="chats_chip_voice">Голосовые звонки</string>
+
+    <!-- Nearby -->
+    <string name="nearby_status_permission">Нужен доступ</string>
+    <string name="nearby_status_setup">Нужна настройка</string>
+    <string name="nearby_status_starting">Запуск…</string>
+    <string name="nearby_status_searching">Поиск</string>
+    <string name="nearby_status_paused">Пауза</string>
+    <string name="nearby_status_error">Не запущено</string>
+    <string name="nearby_status_connected">Подключено</string>
+    <string name="nearby_status_available">Рядом</string>
+    <string name="nearby_status_connecting">Отправляем запрос…</string>
+    <string name="nearby_subtitle_permission">Разрешите доступ, чтобы начать поиск</string>
+    <string name="nearby_subtitle_setup">Включите переключатели ниже, чтобы начать поиск</string>
+    <string name="nearby_subtitle_starting">Подготовка…</string>
+    <string name="nearby_subtitle_searching">Вас видят люди поблизости</string>
+    <string name="nearby_subtitle_paused">Поиск приостановлен</string>
+    <string name="nearby_subtitle_error">Поиск не запущен. Попробуйте ещё раз.</string>
+    <string name="nearby_permission_title">Разрешите доступ</string>
+    <string name="nearby_permission_body">Scorpy нужен доступ к устройствам поблизости, чтобы находить людей через Bluetooth и Wi-Fi Direct. Интернет не используется.</string>
+    <string name="nearby_permission_denied">Доступ не выдан. Разрешите его в настройках или попробуйте ещё раз.</string>
+    <string name="nearby_permission_allow">Разрешить доступ</string>
+    <string name="nearby_permission_try_again">Попробовать снова</string>
+    <string name="nearby_prereq_title">Включите беспроводные модули</string>
+    <string name="nearby_prereq_body">Scorpy ищет только когда включены:</string>
+    <string name="nearby_prereq_bluetooth">Bluetooth</string>
+    <string name="nearby_prereq_wifi">Wi-Fi</string>
+    <string name="nearby_prereq_location">Геолокация</string>
+    <string name="nearby_prereq_open">Открыть</string>
+    <string name="nearby_error_title">Не удалось начать поиск</string>
+    <string name="nearby_error_body">Проверьте доступ к устройствам рядом, Bluetooth и Wi-Fi, затем попробуйте ещё раз.</string>
+    <string name="nearby_retry">Попробовать снова</string>
+    <string name="nearby_people_title">Люди рядом</string>
+    <string name="nearby_pending_title">Запросы</string>
+    <string name="nearby_connected_title">Подключено</string>
+    <string name="nearby_empty_title">Ищем людей рядом</string>
+    <string name="nearby_empty_body">Откройте Scorpy на другом телефоне. Держите оба устройства разблокированными и рядом друг с другом.</string>
+    <string name="nearby_connect_action">Подключиться</string>
+    <string name="nearby_cd_connect">Подключиться к %1$s</string>
+    <string name="nearby_cd_disconnect">Отключиться от %1$s</string>
+    <string name="nearby_row_waiting">Ждём подтверждения</string>
+    <string name="nearby_row_confirming">Подтверждаем подключение…</string>
+    <string name="nearby_row_wants_to_connect">Хочет подключиться</string>
+    <string name="nearby_request_title_incoming">Запрос на подключение</string>
+    <string name="nearby_request_title_outgoing">Подтвердите подключение</string>
+    <string name="nearby_request_body_incoming">%1$s хочет подключиться.</string>
+    <string name="nearby_request_body_outgoing">Подтвердите подключение с %1$s на обоих устройствах.</string>
+    <string name="nearby_request_code_label">Код безопасности</string>
+    <string name="nearby_request_code_hint">Убедитесь, что на другом устройстве тот же код. Принимайте запрос, только если коды совпадают.</string>
+    <string name="nearby_request_accept">Принять</string>
+    <string name="nearby_request_decline">Отклонить</string>
+    <string name="nearby_event_connected">Подключено к %1$s</string>
+    <string name="nearby_event_disconnected">Подключение к %1$s завершено</string>
+    <string name="nearby_event_declined">Подключение с %1$s отклонено</string>
+    <string name="nearby_event_failed">Не удалось подключиться к %1$s</string>
+    <string name="nearby_event_failed_generic">Не удалось подключиться</string>
+    <string name="nearby_event_request_failed">Не удалось отправить запрос: %1$s</string>
+    <string name="nearby_event_accept_failed">Не удалось принять запрос: %1$s</string>
+    <string name="nearby_event_start_failed">Не удалось начать поиск рядом</string>
 
     <!-- Settings -->
     <string name="settings_title">Настройки</string>

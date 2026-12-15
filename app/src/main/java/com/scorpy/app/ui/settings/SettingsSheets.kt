@@ -214,11 +214,7 @@ internal fun AboutSheet(
                     .background(scheme.primaryContainer),
                 contentAlignment = Alignment.Center,
             ) {
-                ScorpyMark(
-                    modifier = Modifier.size(52.dp),
-                    tint = scheme.onPrimaryContainer,
-                    accent = scheme.tertiary,
-                )
+                ScorpyMark(modifier = Modifier.size(52.dp))
             }
             Spacer(Modifier.height(12.dp))
             Text(

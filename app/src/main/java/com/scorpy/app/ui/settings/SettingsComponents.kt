@@ -582,11 +582,7 @@ internal fun SettingsFooter(versionName: String) {
                 .background(scheme.primaryContainer.copy(alpha = 0.78f)),
             contentAlignment = Alignment.Center,
         ) {
-            ScorpyMark(
-                modifier = Modifier.size(32.dp),
-                tint = scheme.onPrimaryContainer,
-                accent = scheme.tertiary,
-            )
+            ScorpyMark(modifier = Modifier.size(32.dp))
         }
         Spacer(Modifier.height(8.dp))
         Text(

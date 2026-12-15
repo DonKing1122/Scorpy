@@ -24,19 +24,40 @@ import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.scorpy.app.R
 import kotlin.math.PI
 import kotlin.math.sin
 
+private val DefaultRadarBlips = listOf(
+    Color(0xFFD97706),
+    Color(0xFF0E8F86),
+    Color(0xFFBE3455),
+)
+
+/** Relative positions of up to five contacts around the radar ring. */
+private val RadarBlipOffsets = listOf(
+    Offset(-0.32f, -0.17f),
+    Offset(0.29f, 0.20f),
+    Offset(0.12f, -0.40f),
+    Offset(-0.34f, 0.26f),
+    Offset(0.35f, -0.24f),
+)
+
 /**
- * Decorative radar with three expanding pulses, a rotating sweep and three nearby "people".
- * The scorpion mark sits in the center. Used on the welcome screen, splash and Stage 1 placeholder.
+ * Radar with three expanding pulses, a rotating sweep and live contact blips.
+ * The scorpion app icon sits in the center. Used on the welcome screen, splash and Nearby tab.
+ *
+ * @param blipColors avatar colors of the contacts to show. Each color draws one breathing blip
+ * (up to five). Pass an empty list or [showBlips] = false to draw a clean radar.
  */
 @Composable
 fun RadarPulse(
     modifier: Modifier = Modifier,
     showBlips: Boolean = true,
+    blipColors: List<Color> = DefaultRadarBlips,
+    markSize: Dp = 50.dp,
 ) {
     val scheme = MaterialTheme.colorScheme
     val description = stringResource(R.string.cd_radar)
@@ -62,11 +83,6 @@ fun RadarPulse(
 
     val primary = scheme.primary
     val ringColor = scheme.primary.copy(alpha = 0.17f)
-    val blipColors = listOf(
-        Color(0xFFD97706),
-        Color(0xFF0E8F86),
-        Color(0xFFBE3455),
-    )
 
     Box(
         modifier = modifier.semantics { contentDescription = description },
@@ -132,53 +148,46 @@ fun RadarPulse(
             }
 
             if (showBlips) {
-                val blips = listOf(
-                    Offset(-0.27f, -0.15f),
-                    Offset(0.25f, 0.18f),
-                    Offset(0.12f, -0.38f),
-                )
-                blips.forEachIndexed { index, offset ->
+                val colors = blipColors.ifEmpty { DefaultRadarBlips }
+                colors.take(RadarBlipOffsets.size).forEachIndexed { index, color ->
+                    val offset = RadarBlipOffsets[index]
                     val angle = (wave * 2f * PI + index * 1.7f).toFloat()
                     val breath = 0.86f + 0.14f * sin(angle)
                     val position = center + Offset(offset.x * radius, offset.y * radius)
-                    val color = blipColors[index]
                     drawCircle(
-                        color = color.copy(alpha = 0.18f),
+                        color = color.copy(alpha = 0.20f),
                         radius = radius * 0.060f * breath,
                         center = position,
                     )
                     drawCircle(
                         color = color,
-                        radius = radius * 0.030f,
+                        radius = radius * 0.032f,
                         center = position,
                     )
                     drawCircle(
                         color = Color.White.copy(alpha = 0.9f),
-                        radius = radius * 0.010f,
+                        radius = radius * 0.011f,
                         center = position,
                     )
                 }
             }
 
-            // Center medallion behind the mark.
+            // Center medallion that wraps the app icon tile.
+            val medallionRadius = markSize.toPx() / 2f + 7.dp.toPx()
             drawCircle(
-                color = scheme.surfaceContainerLowest.copy(alpha = 0.92f),
-                radius = radius * 0.215f,
+                color = scheme.surfaceContainerLowest.copy(alpha = 0.96f),
+                radius = medallionRadius,
                 center = center,
             )
             drawCircle(
-                color = primary.copy(alpha = 0.35f),
-                radius = radius * 0.215f,
+                color = primary.copy(alpha = 0.42f),
+                radius = medallionRadius,
                 center = center,
                 style = Stroke(width = 1.5.dp.toPx()),
             )
         }
 
-        ScorpyMark(
-            modifier = Modifier.size(64.dp),
-            tint = primary,
-            accent = scheme.tertiary,
-        )
+        ScorpyMark(modifier = Modifier.size(markSize))
     }
 }
 
@@ -212,4 +221,3 @@ fun PulseHalo(
         }
     }
 }
-
