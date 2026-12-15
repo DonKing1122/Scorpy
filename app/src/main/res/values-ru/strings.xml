@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Scorpy</string>
+    <string name="brand_tagline">Офлайн-мессенджер</string>
+
+    <!-- Common -->
+    <string name="common_continue">Продолжить</string>
+    <string name="common_cancel">Отмена</string>
+    <string name="common_close">Закрыть</string>
+    <string name="common_save">Сохранить</string>
+    <string name="common_not_now">Не сейчас</string>
+    <string name="common_open_settings">Открыть настройки</string>
+    <string name="common_soon">Скоро</string>
+    <string name="cd_back">Назад</string>
+    <string name="cd_avatar">Аватар %1$s</string>
+    <string name="cd_ready_check">Готово</string>
+    <string name="cd_radar">Радар поиска людей рядом</string>
+
+    <!-- Onboarding: welcome -->
+    <string name="onboarding_welcome_badge">Офлайн-мессенджер</string>
+    <string name="onboarding_welcome_title">Рядом.\nБез интернета.</string>
+    <string name="onboarding_welcome_subtitle">Scorpy соединяет напрямую через Bluetooth и Wi-Fi Direct. Ни серверов, ни аккаунтов, ни мобильной сети.</string>
+    <string name="feature_direct_title">Прямое соединение</string>
+    <string name="feature_direct_desc">Bluetooth и Wi-Fi Direct</string>
+    <string name="feature_private_title">Приватно по умолчанию</string>
+    <string name="feature_private_desc">История остаётся на устройстве</string>
+    <string name="feature_voice_title">Текст и голос</string>
+    <string name="feature_voice_desc">Сообщения и звонки без сети</string>
+    <string name="welcome_cta">Начать</string>
+    <string name="welcome_footer">Без аккаунтов · Без интернета · Бесплатно</string>
+
+    <!-- Onboarding: profile -->
+    <string name="profile_step_label">Профиль</string>
+    <string name="profile_title">Как вас увидят рядом?</string>
+    <string name="profile_subtitle">Выберите ник и цвет аватара. Их увидят люди поблизости при поиске и подключении.</string>
+    <string name="nickname_label">Ник</string>
+    <string name="nickname_placeholder">Например, Скорпион</string>
+    <string name="nickname_hint">От 3 до 20 символов</string>
+    <string name="nickname_counter">%1$d / 20</string>
+    <string name="nickname_error_empty">Введите ник</string>
+    <string name="nickname_error_short">Минимум 3 символа</string>
+    <string name="nickname_error_long">Максимум 20 символов</string>
+    <string name="avatar_color_title">Цвет аватара</string>
+    <string name="avatar_color_description">Цвет аватара: %1$s</string>
+    <string name="avatar_color_amber">Янтарный</string>
+    <string name="avatar_color_ember">Огненный</string>
+    <string name="avatar_color_rose">Розовый</string>
+    <string name="avatar_color_berry">Ягодный</string>
+    <string name="avatar_color_indigo">Индиго</string>
+    <string name="avatar_color_teal">Бирюзовый</string>
+    <string name="avatar_color_moss">Моховой</string>
+    <string name="avatar_color_graphite">Графит</string>
+    <string name="profile_cta">Продолжить</string>
+    <string name="profile_save_error">Не удалось сохранить профиль. Попробуйте ещё раз.</string>
+
+    <!-- Onboarding: permissions -->
+    <string name="perm_step_label">Разрешение %1$d из 3</string>
+    <string name="perm_nearby_title">Поиск людей рядом</string>
+    <string name="perm_nearby_body">Scorpy нужен доступ к устройствам поблизости, чтобы находить людей через Bluetooth и Wi-Fi Direct и подключаться к ним без интернета.</string>
+    <string name="perm_nearby_body_android12">На этой версии Android для поиска нужен доступ к устройствам поблизости и геолокации. Scorpy ищет через Bluetooth и Wi-Fi Direct.</string>
+    <string name="perm_nearby_note_location">Мы не сохраняем и не передаём ваше местоположение. Оно нужно только для поиска устройств рядом.</string>
+    <string name="perm_nearby_note_nearby">Доступ «Устройства поблизости» не даёт Scorpy доступа к вашей геолокации.</string>
+    <string name="perm_mic_title">Голосовые звонки</string>
+    <string name="perm_mic_body">Микрофон нужен только во время звонка. Голос идёт напрямую собеседнику и нигде не записывается.</string>
+    <string name="perm_notifications_title">Уведомления</string>
+    <string name="perm_notifications_body">Scorpy сообщит о новых сообщениях и входящих звонках, когда приложение свёрнуто. Рекламных уведомлений нет.</string>
+    <string name="perm_allow">Разрешить</string>
+    <string name="perm_skip">Пропустить</string>
+    <string name="perm_continue_without">Продолжить без доступа</string>
+    <string name="perm_open_settings">Открыть настройки</string>
+    <string name="perm_status_granted">Доступ разрешён</string>
+    <string name="perm_status_not_granted">Нет доступа</string>
+    <string name="perm_denied_nearby">Доступ не выдан. Без него Scorpy не сможет искать людей рядом. Разрешите доступ в настройках или продолжите — вы сможете сделать это позже.</string>
+    <string name="perm_denied_mic">Доступ не выдан. Голосовые звонки будут недоступны, пока вы не разрешите микрофон в настройках.</string>
+    <string name="perm_denied_notifications">Доступ не выдан. Вы не увидите уведомления о сообщениях и звонках, когда приложение свёрнуто.</string>
+
+    <!-- Onboarding: ready -->
+    <string name="ready_step_label">Последний шаг</string>
+    <string name="ready_title">Всё готово!</string>
+    <string name="ready_body">Scorpy настроен. Теперь найдите кого-нибудь рядом — интернет не нужен.</string>
+    <string name="ready_item_nearby">Поиск рядом</string>
+    <string name="ready_item_mic">Голосовые звонки</string>
+    <string name="ready_item_notifications">Уведомления</string>
+    <string name="ready_warning_nearby">Без доступа к устройствам рядом поиск не запустится. Его можно выдать позже в настройках.</string>
+    <string name="ready_warning_mic">Голосовые звонки будут недоступны, пока вы не разрешите микрофон в настройках.</string>
+    <string name="ready_warning_notifications">Уведомления выключены. Вы не увидите входящие сообщения, когда приложение свёрнуто.</string>
+    <string name="ready_note">Разрешения можно изменить в любой момент в настройках.</string>
+    <string name="ready_finish">Перейти к общению</string>
+    <string name="ready_save_error">Не удалось завершить настройку. Попробуйте ещё раз.</string>
+
+    <!-- Main tabs -->
+    <string name="tab_nearby">Рядом</string>
+    <string name="tab_chats">Чаты</string>
+    <string name="tab_settings">Настройки</string>
+
+    <!-- Stage placeholders -->
+    <string name="placeholder_next_stage">Следующий этап</string>
+    <string name="nearby_placeholder_headline">Люди рядом появятся здесь</string>
+    <string name="nearby_placeholder_body">Поиск через Bluetooth и Wi-Fi Direct и запросы на подключение появятся на следующем этапе.</string>
+    <string name="nearby_chip_bluetooth">Bluetooth</string>
+    <string name="nearby_chip_wifi">Wi-Fi Direct</string>
+    <string name="nearby_chip_offline">Без интернета</string>
+    <string name="chats_placeholder_headline">Здесь появятся ваши переписки</string>
+    <string name="chats_placeholder_body">После первого подключения диалоги сохранятся на устройстве. История останется доступной, даже когда собеседник не рядом.</string>
+    <string name="chats_chip_local">Локальная история</string>
+    <string name="chats_chip_reconnect">Автоподключение</string>
+    <string name="chats_chip_voice">Голосовые звонки</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_profile_badge">Локальный профиль</string>
+    <string name="settings_profile_edit">Изменить профиль</string>
+    <string name="settings_section_appearance">Оформление</string>
+    <string name="settings_theme_title">Тема</string>
+    <string name="settings_theme_system">Системная</string>
+    <string name="settings_theme_light">Светлая</string>
+    <string name="settings_theme_dark">Тёмная</string>
+    <string name="settings_language_title">Язык</string>
+    <string name="language_russian">Русский</string>
+    <string name="language_english">English</string>
+    <string name="settings_section_notifications">Уведомления и звук</string>
+    <string name="settings_notifications_title">Уведомления</string>
+    <string name="settings_notifications_subtitle">Новые сообщения и входящие звонки</string>
+    <string name="settings_sound_title">Звук</string>
+    <string name="settings_sound_subtitle">Звуки сообщений и звонков</string>
+    <string name="settings_vibration_title">Вибрация</string>
+    <string name="settings_vibration_subtitle">Вибрация при сообщениях и звонках</string>
+    <string name="settings_section_data">Данные</string>
+    <string name="settings_clear_history_title">Очистить историю чатов</string>
+    <string name="settings_clear_history_subtitle">Удалить все сообщения с этого устройства</string>
+    <string name="clear_history_dialog_title">Очистить историю?</string>
+    <string name="clear_history_dialog_body">Все переписки на этом устройстве будут удалены без возможности восстановления. Профиль и настройки останутся.</string>
+    <string name="clear_history_confirm">Очистить</string>
+    <string name="history_cleared">История чатов очищена</string>
+    <string name="settings_save_error">Не удалось сохранить изменение. Попробуйте ещё раз.</string>
+    <string name="settings_section_support">Поддержка</string>
+    <string name="settings_remove_ads_title">Убрать рекламу</string>
+    <string name="settings_remove_ads_subtitle">Один раз — навсегда</string>
+    <string name="settings_support_title">Поддержать автора</string>
+    <string name="settings_support_subtitle">Сказать спасибо разработчику</string>
+    <string name="settings_section_about">О приложении</string>
+    <string name="settings_about_title">О Scorpy</string>
+    <string name="settings_about_subtitle">Версия %1$s</string>
+    <string name="settings_privacy_title">Политика конфиденциальности</string>
+    <string name="settings_privacy_subtitle">Как мы бережём ваши данные</string>
+    <string name="notifications_permission_denied">Уведомления запрещены в настройках Android</string>
+    <string name="profile_edit_title">Изменить профиль</string>
+    <string name="profile_edit_subtitle">Так вас будут видеть люди рядом.</string>
+
+    <!-- About -->
+    <string name="about_title">Scorpy</string>
+    <string name="about_version">Версия %1$s</string>
+    <string name="about_badge">0 серверов · 0 аккаунтов</string>
+    <string name="about_body">Scorpy — офлайн-мессенджер для общения с людьми рядом. Он работает через Bluetooth и Wi-Fi Direct и не требует интернета, аккаунтов и серверов.</string>
+    <string name="about_footer">Сообщения, звонки и история остаются на ваших устройствах.</string>
+
+    <!-- Privacy policy (in-app draft) -->
+    <string name="privacy_title">Политика конфиденциальности</string>
+    <string name="privacy_updated">Черновик · 15 декабря 2026 г.</string>
+    <string name="privacy_intro">Scorpy устроен так, чтобы ваши переписки не покидали устройства. Здесь описано, какие данные обрабатывает приложение и зачем.</string>
+    <string name="privacy_s1_title">1. Что хранит Scorpy</string>
+    <string name="privacy_s1_body">Ник, цвет аватара, тема, язык, настройки уведомлений и история чатов хранятся только на вашем устройстве. У Scorpy нет серверов и аккаунтов, и мы не можем читать ваши сообщения или звонки.</string>
+    <string name="privacy_s2_title">2. Связь с людьми рядом</string>
+    <string name="privacy_s2_body">Для поиска людей рядом Scorpy использует Bluetooth и Wi-Fi Direct. Nearby Connections шифрует трафик между устройствами. При первом подключении проверяется токен аутентификации, чтобы вы могли убедиться, что это нужный человек. Пока идёт поиск, люди поблизости видят ваш ник и аватар.</string>
+    <string name="privacy_s3_title">3. Разрешения</string>
+    <string name="privacy_s3_body">Доступ к устройствам поблизости (и геолокации на Android 12 и ниже) нужен только для поиска и подключения к устройствам рядом; местоположение не сохраняется и не передаётся. Микрофон используется только во время голосовых звонков, звук не записывается. Уведомления необязательны и не содержат рекламы.</string>
+    <string name="privacy_s4_title">4. Реклама и покупки</string>
+    <string name="privacy_s4_body">В релизных версиях используются Google AdMob для баннерной и межстраничной рекламы и Google Play Billing для покупки «Убрать рекламу» и добровольной поддержки автора. Google может обрабатывать идентификаторы устройства и данные о покупках по своей политике конфиденциальности. Реклама никогда не показывается в чатах и во время звонков.</string>
+    <string name="privacy_s5_title">5. Хранение и удаление</string>
+    <string name="privacy_s5_body">Локальные данные остаются на устройстве, пока вы не очистите историю чатов в настройках или не удалите приложение. При удалении локальные переписки и настройки стираются. Покупка «Убрать рекламу» восстанавливается через Google Play после переустановки.</string>
+    <string name="privacy_s6_title">6. Дети и обратная связь</string>
+    <string name="privacy_s6_body">Scorpy не предназначен для детей младше 13 лет и не собирает их персональные данные. По вопросам конфиденциальности пишите на privacy@scorpy.app.</string>
+</resources>

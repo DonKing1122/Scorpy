@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Scorpy</string>
+    <string name="brand_tagline">Offline messenger</string>
+
+    <!-- Common -->
+    <string name="common_continue">Continue</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_close">Close</string>
+    <string name="common_save">Save</string>
+    <string name="common_not_now">Not now</string>
+    <string name="common_open_settings">Open settings</string>
+    <string name="common_soon">Soon</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_avatar">Avatar %1$s</string>
+    <string name="cd_ready_check">Done</string>
+    <string name="cd_radar">Radar of people nearby</string>
+
+    <!-- Onboarding: welcome -->
+    <string name="onboarding_welcome_badge">Offline messenger</string>
+    <string name="onboarding_welcome_title">Nearby.\nNo internet.</string>
+    <string name="onboarding_welcome_subtitle">Scorpy connects people directly through Bluetooth and Wi-Fi Direct. No servers, no accounts, no mobile data.</string>
+    <string name="feature_direct_title">Direct connection</string>
+    <string name="feature_direct_desc">Bluetooth and Wi-Fi Direct</string>
+    <string name="feature_private_title">Private by default</string>
+    <string name="feature_private_desc">History stays on your device</string>
+    <string name="feature_voice_title">Text and voice</string>
+    <string name="feature_voice_desc">Messages and calls without a network</string>
+    <string name="welcome_cta">Get started</string>
+    <string name="welcome_footer">No accounts · No internet · Free</string>
+
+    <!-- Onboarding: profile -->
+    <string name="profile_step_label">Profile</string>
+    <string name="profile_title">How will people nearby see you?</string>
+    <string name="profile_subtitle">Pick a nickname and a color. People nearby will see them while discovering and connecting.</string>
+    <string name="nickname_label">Nickname</string>
+    <string name="nickname_placeholder">For example, Scorpion</string>
+    <string name="nickname_hint">3 to 20 characters</string>
+    <string name="nickname_counter">%1$d / 20</string>
+    <string name="nickname_error_empty">Enter a nickname</string>
+    <string name="nickname_error_short">At least 3 characters</string>
+    <string name="nickname_error_long">At most 20 characters</string>
+    <string name="avatar_color_title">Avatar color</string>
+    <string name="avatar_color_description">Avatar color: %1$s</string>
+    <string name="avatar_color_amber">Amber</string>
+    <string name="avatar_color_ember">Ember</string>
+    <string name="avatar_color_rose">Rose</string>
+    <string name="avatar_color_berry">Berry</string>
+    <string name="avatar_color_indigo">Indigo</string>
+    <string name="avatar_color_teal">Teal</string>
+    <string name="avatar_color_moss">Moss</string>
+    <string name="avatar_color_graphite">Graphite</string>
+    <string name="profile_cta">Continue</string>
+    <string name="profile_save_error">Could not save the profile. Try again.</string>
+
+    <!-- Onboarding: permissions -->
+    <string name="perm_step_label">Permission %1$d of 3</string>
+    <string name="perm_nearby_title">Find people nearby</string>
+    <string name="perm_nearby_body">Scorpy needs access to nearby devices to find people over Bluetooth and Wi-Fi Direct and to connect without the internet.</string>
+    <string name="perm_nearby_body_android12">Scorpy needs access to nearby devices and your location to find people over Bluetooth and Wi-Fi Direct on this Android version.</string>
+    <string name="perm_nearby_note_location">We never store or share your location. It is used only to discover devices nearby.</string>
+    <string name="perm_nearby_note_nearby">The Nearby devices permission does not give Scorpy access to your location.</string>
+    <string name="perm_mic_title">Voice calls</string>
+    <string name="perm_mic_body">The microphone is used only during a call. Your voice goes directly to the other person and is never recorded.</string>
+    <string name="perm_notifications_title">Notifications</string>
+    <string name="perm_notifications_body">Scorpy lets you know about new messages and incoming calls when the app is in the background. There are no promotional notifications.</string>
+    <string name="perm_allow">Allow</string>
+    <string name="perm_skip">Skip for now</string>
+    <string name="perm_continue_without">Continue without access</string>
+    <string name="perm_open_settings">Open settings</string>
+    <string name="perm_status_granted">Access granted</string>
+    <string name="perm_status_not_granted">Not granted</string>
+    <string name="perm_denied_nearby">Access was not granted. Scorpy cannot find people nearby without it. Allow access in settings, or continue and grant it later.</string>
+    <string name="perm_denied_mic">Access was not granted. Voice calls will be unavailable until you allow the microphone in settings.</string>
+    <string name="perm_denied_notifications">Access was not granted. You will not see new message and call alerts while the app is in the background.</string>
+
+    <!-- Onboarding: ready -->
+    <string name="ready_step_label">Final step</string>
+    <string name="ready_title">All set!</string>
+    <string name="ready_body">Scorpy is ready. Now find someone nearby — no internet needed.</string>
+    <string name="ready_item_nearby">Nearby discovery</string>
+    <string name="ready_item_mic">Voice calls</string>
+    <string name="ready_item_notifications">Notifications</string>
+    <string name="ready_warning_nearby">Nearby discovery will not start without device access. You can grant it later in Settings.</string>
+    <string name="ready_warning_mic">Voice calls stay off until you allow the microphone in Settings.</string>
+    <string name="ready_warning_notifications">Notifications are off. You will not see incoming messages while the app is in the background.</string>
+    <string name="ready_note">You can change these permissions at any time in Settings.</string>
+    <string name="ready_finish">Start chatting</string>
+    <string name="ready_save_error">Could not finish setup. Try again.</string>
+
+    <!-- Main tabs -->
+    <string name="tab_nearby">Nearby</string>
+    <string name="tab_chats">Chats</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Stage placeholders -->
+    <string name="placeholder_next_stage">Next stage</string>
+    <string name="nearby_placeholder_headline">People nearby will appear here</string>
+    <string name="nearby_placeholder_body">Discovery over Bluetooth and Wi-Fi Direct, plus connection requests, are coming in the next stage.</string>
+    <string name="nearby_chip_bluetooth">Bluetooth</string>
+    <string name="nearby_chip_wifi">Wi-Fi Direct</string>
+    <string name="nearby_chip_offline">No internet</string>
+    <string name="chats_placeholder_headline">Your chats will appear here</string>
+    <string name="chats_placeholder_body">After your first connection, conversations are saved on this device. History stays available even when the other person is out of range.</string>
+    <string name="chats_chip_local">Local history</string>
+    <string name="chats_chip_reconnect">Auto-reconnect</string>
+    <string name="chats_chip_voice">Voice calls</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_profile_badge">Local profile</string>
+    <string name="settings_profile_edit">Edit profile</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_theme_title">Theme</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_language_title">Language</string>
+    <string name="language_russian">Русский</string>
+    <string name="language_english">English</string>
+    <string name="settings_section_notifications">Notifications and sound</string>
+    <string name="settings_notifications_title">Notifications</string>
+    <string name="settings_notifications_subtitle">New messages and incoming calls</string>
+    <string name="settings_sound_title">Sound</string>
+    <string name="settings_sound_subtitle">Message and call sounds</string>
+    <string name="settings_vibration_title">Vibration</string>
+    <string name="settings_vibration_subtitle">Haptic alerts for messages and calls</string>
+    <string name="settings_section_data">Data</string>
+    <string name="settings_clear_history_title">Clear chat history</string>
+    <string name="settings_clear_history_subtitle">Delete all messages from this device</string>
+    <string name="clear_history_dialog_title">Clear history?</string>
+    <string name="clear_history_dialog_body">All conversations on this device will be deleted and cannot be restored. Your profile and settings will stay.</string>
+    <string name="clear_history_confirm">Clear</string>
+    <string name="history_cleared">Chat history cleared</string>
+    <string name="settings_save_error">Could not save the change. Try again.</string>
+    <string name="settings_section_support">Support</string>
+    <string name="settings_remove_ads_title">Remove ads</string>
+    <string name="settings_remove_ads_subtitle">One purchase, forever</string>
+    <string name="settings_support_title">Support the author</string>
+    <string name="settings_support_subtitle">Say thanks to the developer</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_about_title">About Scorpy</string>
+    <string name="settings_about_subtitle">Version %1$s</string>
+    <string name="settings_privacy_title">Privacy policy</string>
+    <string name="settings_privacy_subtitle">How we protect your data</string>
+    <string name="notifications_permission_denied">Notifications are blocked in Android settings</string>
+    <string name="profile_edit_title">Edit profile</string>
+    <string name="profile_edit_subtitle">This is how people nearby will see you.</string>
+
+    <!-- About -->
+    <string name="about_title">Scorpy</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_badge">0 servers · 0 accounts</string>
+    <string name="about_body">Scorpy is an offline messenger for talking to people nearby. It works over Bluetooth and Wi-Fi Direct and does not need the internet, accounts or servers.</string>
+    <string name="about_footer">Messages, calls and history stay on your devices.</string>
+
+    <!-- Privacy policy (in-app draft) -->
+    <string name="privacy_title">Privacy policy</string>
+    <string name="privacy_updated">Draft · December 15, 2026</string>
+    <string name="privacy_intro">Scorpy is built so that your conversations do not leave your devices. This policy explains what the app handles and why.</string>
+    <string name="privacy_s1_title">1. What Scorpy stores</string>
+    <string name="privacy_s1_body">Your nickname, avatar color, theme, language, notification settings and chat history are stored only on your device. Scorpy has no servers and no user accounts, and we cannot read your messages or calls.</string>
+    <string name="privacy_s2_title">2. Connections nearby</string>
+    <string name="privacy_s2_body">To find people nearby, Scorpy uses Bluetooth and Wi-Fi Direct. Nearby Connections encrypts traffic between devices. The first connection includes an authentication token check so you can confirm the person. While discovery is active, people nearby can see your nickname and avatar.</string>
+    <string name="privacy_s3_title">3. Permissions</string>
+    <string name="privacy_s3_body">Nearby devices permissions (and location on Android 12 and below) are used only to discover and connect to devices nearby; your location is never stored or shared. The microphone is used only during voice calls and audio is never recorded. Notifications are optional and contain no advertising.</string>
+    <string name="privacy_s4_title">4. Ads and purchases</string>
+    <string name="privacy_s4_body">Release versions use Google AdMob for banner and interstitial ads and Google Play Billing for the “Remove ads” purchase and voluntary support purchases. Google may process device identifiers and purchase data under its own privacy policy. Ads never appear inside chats or during calls.</string>
+    <string name="privacy_s5_title">5. Storage and deletion</string>
+    <string name="privacy_s5_body">Local data stays on your device until you clear your chat history in Settings or uninstall the app. Uninstalling removes local chats and settings. The “Remove ads” purchase is restored through Google Play after reinstalling.</string>
+    <string name="privacy_s6_title">6. Children and contact</string>
+    <string name="privacy_s6_body">Scorpy is not directed at children under 13 and does not knowingly collect personal data from them. For privacy questions, contact privacy@scorpy.app.</string>
+</resources>
