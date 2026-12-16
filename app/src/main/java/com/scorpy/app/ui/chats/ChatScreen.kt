@@ -1,5 +1,9 @@
 package com.scorpy.app.ui.chats
 
+import android.Manifest
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,6 +32,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Send
+import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.DoneAll
 import androidx.compose.material.icons.rounded.ErrorOutline
@@ -47,6 +52,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -62,9 +68,11 @@ import com.scorpy.app.domain.chat.Conversation
 import com.scorpy.app.domain.chat.MessageDirection
 import com.scorpy.app.domain.chat.MessageStatus
 import com.scorpy.app.domain.model.AvatarPalette
+import com.scorpy.app.domain.permissions.PermissionPolicy
 import com.scorpy.app.ui.components.ScorpyAvatar
 import com.scorpy.app.ui.components.ScorpyBackButton
 import com.scorpy.app.ui.components.ScorpyBackground
+import com.scorpy.app.ui.util.hasAllPermissions
 
 /** Stage 3 conversation screen: message history, delivery state and the composer. */
 @Composable
@@ -74,6 +82,20 @@ fun ChatScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val listState = rememberLazyListState()
+    val context = LocalContext.current
+    val callFailedText = stringResource(R.string.call_event_failed)
+    val callMicRequiredText = stringResource(R.string.call_mic_required)
+    val micLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        if (granted) {
+            if (!viewModel.startCall()) {
+                Toast.makeText(context, callFailedText, Toast.LENGTH_SHORT).show()
+            }
+        } else {
+            Toast.makeText(context, callMicRequiredText, Toast.LENGTH_SHORT).show()
+        }
+    }
 
     LifecycleResumeEffect(viewModel) {
         viewModel.onScreenResumed()
@@ -91,6 +113,16 @@ fun ChatScreen(
             ChatTopBar(
                 conversation = state.conversation,
                 isOnline = state.isOnline,
+                canCall = state.isOnline && state.conversation != null,
+                onCall = {
+                    if (context.hasAllPermissions(PermissionPolicy.microphonePermissions())) {
+                        if (!viewModel.startCall()) {
+                            Toast.makeText(context, callFailedText, Toast.LENGTH_SHORT).show()
+                        }
+                    } else {
+                        micLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                    }
+                },
                 onBack = onBack,
             )
             Box(
@@ -134,6 +166,8 @@ fun ChatScreen(
 private fun ChatTopBar(
     conversation: Conversation?,
     isOnline: Boolean,
+    canCall: Boolean,
+    onCall: () -> Unit,
     onBack: () -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
@@ -182,6 +216,25 @@ private fun ChatTopBar(
                     color = scheme.onSurfaceVariant,
                 )
             }
+        }
+        Spacer(Modifier.width(8.dp))
+        FilledIconButton(
+            onClick = onCall,
+            enabled = canCall,
+            modifier = Modifier.size(44.dp),
+            shape = CircleShape,
+            colors = IconButtonDefaults.filledIconButtonColors(
+                containerColor = scheme.tertiaryContainer,
+                contentColor = scheme.onTertiaryContainer,
+                disabledContainerColor = scheme.surfaceContainerHigh,
+                disabledContentColor = scheme.onSurfaceVariant.copy(alpha = 0.5f),
+            ),
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Call,
+                contentDescription = stringResource(R.string.call_cd_start, displayName),
+                modifier = Modifier.size(21.dp),
+            )
         }
     }
 }

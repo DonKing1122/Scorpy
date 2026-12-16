@@ -3,6 +3,7 @@ package com.scorpy.app.ui.chats
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.scorpy.app.data.call.CallSessionManager
 import com.scorpy.app.data.chat.ChatSessionManager
 import com.scorpy.app.domain.chat.ChatHistoryRepository
 import com.scorpy.app.domain.chat.ChatMessage
@@ -33,6 +34,7 @@ class ChatViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val chatHistoryRepository: ChatHistoryRepository,
     private val chatSessionManager: ChatSessionManager,
+    private val callSessionManager: CallSessionManager,
 ) : ViewModel() {
 
     private val conversationId: String = checkNotNull(savedStateHandle[ARG_CONVERSATION_ID]) {
@@ -84,6 +86,17 @@ class ChatViewModel @Inject constructor(
     fun onDraftChange(value: String) {
         val cleaned = value.filterNot { it.isISOControl() && it != '\n' && it != '\t' }
         draft.value = if (cleaned.length > MAX_MESSAGE_LENGTH) cleaned.take(MAX_MESSAGE_LENGTH) else cleaned
+    }
+
+    /** Starts an outgoing voice call to the open conversation. Returns false when it cannot start. */
+    fun startCall(): Boolean {
+        val conversation = uiState.value.conversation ?: return false
+        if (conversationId !in chatSessionManager.onlinePeerIds.value) return false
+        return callSessionManager.call(
+            peerId = conversation.peerId,
+            nickname = conversation.nickname,
+            avatarColorArgb = conversation.avatarColorArgb,
+        )
     }
 
     fun send() {

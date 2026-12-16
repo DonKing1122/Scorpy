@@ -6,7 +6,12 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room.Room
+import com.scorpy.app.data.call.AndroidCallAudioEngine
+import com.scorpy.app.data.call.AndroidCallNotifier
+import com.scorpy.app.data.call.CallAudioEngine
+import com.scorpy.app.data.call.CallNotifier
 import com.scorpy.app.data.chat.ChatDao
+import com.scorpy.app.data.chat.ChatSessionManager
 import com.scorpy.app.data.chat.RoomChatHistoryRepository
 import com.scorpy.app.data.chat.ScorpyDatabase
 import com.scorpy.app.data.locale.AppCompatLocaleManager
@@ -15,6 +20,7 @@ import com.scorpy.app.data.nearby.NearbyRepositoryImpl
 import com.scorpy.app.data.nearby.NearbyTransport
 import com.scorpy.app.data.settings.SettingsRepositoryImpl
 import com.scorpy.app.domain.chat.ChatHistoryRepository
+import com.scorpy.app.domain.chat.ChatPeerDirectory
 import com.scorpy.app.domain.locale.AppLocaleManager
 import com.scorpy.app.domain.nearby.NearbyRepository
 import com.scorpy.app.domain.repository.SettingsRepository
@@ -59,6 +65,18 @@ object AppModule {
 
     @Provides
     @Singleton
+    fun provideChatPeerDirectory(impl: ChatSessionManager): ChatPeerDirectory = impl
+
+    @Provides
+    @Singleton
+    fun provideCallAudioEngine(impl: AndroidCallAudioEngine): CallAudioEngine = impl
+
+    @Provides
+    @Singleton
+    fun provideCallNotifier(impl: AndroidCallNotifier): CallNotifier = impl
+
+    @Provides
+    @Singleton
     @ApplicationScope
     fun provideApplicationScope(): CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -74,3 +92,4 @@ object AppModule {
     @Singleton
     fun provideNearbyRepository(impl: NearbyRepositoryImpl): NearbyRepository = impl
 }
+

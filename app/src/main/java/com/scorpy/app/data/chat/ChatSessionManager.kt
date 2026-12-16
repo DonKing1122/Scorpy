@@ -3,6 +3,7 @@ package com.scorpy.app.data.chat
 import com.scorpy.app.di.ApplicationScope
 import com.scorpy.app.domain.chat.ChatHistoryRepository
 import com.scorpy.app.domain.chat.ChatMessage
+import com.scorpy.app.domain.chat.ChatPeerDirectory
 import com.scorpy.app.domain.chat.ChatWireCodec
 import com.scorpy.app.domain.chat.ChatWireMessage
 import com.scorpy.app.domain.chat.MAX_MESSAGE_LENGTH
@@ -38,8 +39,8 @@ class ChatSessionManager @Inject constructor(
     private val nearbyRepository: NearbyRepository,
     private val chatHistoryRepository: ChatHistoryRepository,
     private val settingsRepository: SettingsRepository,
-    @ApplicationScope private val applicationScope: CoroutineScope,
-) {
+    @ApplicationScope     private val applicationScope: CoroutineScope,
+) : ChatPeerDirectory {
     private val _onlinePeerIds = MutableStateFlow<Set<String>>(emptySet())
 
     /** Stable device ids of peers that are connected right now. */
@@ -80,6 +81,12 @@ class ChatSessionManager @Inject constructor(
             }
         }
     }
+
+    override fun endpointForPeerId(peerId: String): String? =
+        synchronized(lock) { peerIdToEndpoint[peerId] }
+
+    override fun peerIdForEndpoint(endpointId: String): String? =
+        synchronized(lock) { endpointToPeerId[endpointId] }
 
     /**
      * Saves a text message and sends it through Nearby.

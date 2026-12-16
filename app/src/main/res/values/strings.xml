@@ -115,6 +115,40 @@
     <string name="chat_cd_delivered">Delivered</string>
     <string name="chat_cd_failed">Not sent</string>
 
+    <!-- Calls -->
+    <string name="call_status_incoming">Incoming call</string>
+    <string name="call_status_calling">Calling…</string>
+    <string name="call_status_active">Ongoing call</string>
+    <string name="call_incoming_body">%1$s is calling</string>
+    <string name="call_accept">Accept</string>
+    <string name="call_decline">Decline</string>
+    <string name="call_cancel">Cancel</string>
+    <string name="call_end">End call</string>
+    <string name="call_mute">Mute</string>
+    <string name="call_unmute">Unmute</string>
+    <string name="call_speaker">Speaker</string>
+    <string name="call_speaker_off">Speaker off</string>
+    <string name="call_cd_start">Call %1$s</string>
+    <string name="call_cd_accept">Answer call</string>
+    <string name="call_cd_decline">Decline call</string>
+    <string name="call_cd_end">End call</string>
+    <string name="call_cd_mute">Mute microphone</string>
+    <string name="call_cd_unmute">Unmute microphone</string>
+    <string name="call_cd_speaker">Turn speaker on</string>
+    <string name="call_cd_speaker_off">Turn speaker off</string>
+    <string name="call_mic_required">Microphone access is needed for calls</string>
+    <string name="call_channel_incoming">Incoming calls</string>
+    <string name="call_channel_incoming_desc">Ringing and incoming call alerts</string>
+    <string name="call_channel_active">Ongoing calls</string>
+    <string name="call_channel_active_desc">Active call controls</string>
+    <string name="call_event_declined">%1$s declined the call</string>
+    <string name="call_event_busy">%1$s is on another call</string>
+    <string name="call_event_ended">Call ended</string>
+    <string name="call_event_canceled">%1$s canceled the call</string>
+    <string name="call_event_connection_lost">Connection lost</string>
+    <string name="call_event_timeout">No answer</string>
+    <string name="call_event_failed">Could not start the call</string>
+
     <!-- Nearby -->
     <string name="nearby_status_permission">Access needed</string>
     <string name="nearby_status_setup">Setup needed</string>
