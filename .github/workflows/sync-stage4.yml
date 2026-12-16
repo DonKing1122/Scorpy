@@ -1,0 +1,30 @@
+name: Sync Stage 4 files
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/sync-stage4.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply Stage 4 archive
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/stage4.tar.gz "https://tmpfiles.org/dl/1797458761.df18c4491b27acc9/wUAP2T4cMiC1/stage4-files.tar.gz"
+          echo "ba54490f04e0f9021eea788b04156dfca4f9165e9b4201c0f9d7b191a133063f  /tmp/stage4.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/stage4.tar.gz -C .
+          git config user.name "DonKing1122"
+          git config user.email "111532917+DonKing1122@users.noreply.github.com"
+          git add -A
+          git rm -f .github/workflows/sync-stage4.yml
+          git commit -m "Stage 4: voice calls with foreground service and incoming call"
+          git push origin HEAD:main
