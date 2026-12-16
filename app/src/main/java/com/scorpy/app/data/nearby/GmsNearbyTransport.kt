@@ -84,9 +84,13 @@ class GmsNearbyTransport @Inject constructor(
         }
     }
 
-    // Stage 3 routes payloads into the chat pipeline. Until then, accept with a no-op receiver.
+    // Stage 3 handles text payloads. File and stream payloads will be used by Stage 4 voice calls.
     private val payloadCallback = object : PayloadCallback() {
-        override fun onPayloadReceived(endpointId: String, payload: Payload) = Unit
+        override fun onPayloadReceived(endpointId: String, payload: Payload) {
+            if (payload.type != Payload.Type.BYTES) return
+            val bytes = payload.asBytes() ?: return
+            listener?.onPayloadReceived(endpointId, bytes)
+        }
 
         override fun onPayloadTransferUpdate(endpointId: String, update: PayloadTransferUpdate) = Unit
     }
@@ -138,6 +142,13 @@ class GmsNearbyTransport @Inject constructor(
 
     override fun disconnect(endpointId: String) {
         client.disconnectFromEndpoint(endpointId)
+    }
+
+    override fun sendPayload(endpointId: String, bytes: ByteArray, onResult: (success: Boolean) -> Unit) {
+        client.sendPayload(endpointId, Payload.fromBytes(bytes))
+            .addOnSuccessListener { onResult(true) }
+            .addOnFailureListener { onResult(false) }
+            .addOnCanceledListener { onResult(false) }
     }
 
     private fun Task<Void>.observe(onResult: (success: Boolean, statusCode: Int) -> Unit) {

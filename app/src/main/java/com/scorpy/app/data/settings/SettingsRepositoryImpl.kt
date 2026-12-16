@@ -11,9 +11,11 @@ import com.scorpy.app.domain.model.ThemeMode
 import com.scorpy.app.domain.repository.SettingsRepository
 import com.scorpy.app.domain.validation.NicknameValidator
 import java.io.IOException
+import java.util.UUID
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 
 class SettingsRepositoryImpl @Inject constructor(
@@ -68,5 +70,27 @@ class SettingsRepositoryImpl @Inject constructor(
         dataStore.edit { preferences ->
             preferences[SettingsKeys.VIBRATION_ENABLED] = enabled
         }
+    }
+
+    override suspend fun ensureDeviceId(): String {
+        val existing = dataStore.data
+            .catch { throwable ->
+                if (throwable is IOException) emit(emptyPreferences()) else throw throwable
+            }
+            .map { preferences -> preferences[SettingsKeys.DEVICE_ID] }
+            .firstOrNull()
+        if (!existing.isNullOrBlank()) return existing
+
+        var deviceId = ""
+        dataStore.edit { preferences ->
+            val current = preferences[SettingsKeys.DEVICE_ID]
+            if (!current.isNullOrBlank()) {
+                deviceId = current
+            } else {
+                deviceId = UUID.randomUUID().toString().replace("-", "")
+                preferences[SettingsKeys.DEVICE_ID] = deviceId
+            }
+        }
+        return deviceId
     }
 }

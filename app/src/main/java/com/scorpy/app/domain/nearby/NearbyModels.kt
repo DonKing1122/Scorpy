@@ -50,6 +50,12 @@ sealed interface NearbyEvent {
     data object SessionStartFailed : NearbyEvent
 }
 
+/** Small payload with the sender endpoint information. */
+class NearbyPayload(
+    val endpointId: String,
+    val bytes: ByteArray,
+)
+
 /** Radio or system settings that must be on before Nearby Connections can discover devices. */
 enum class NearbyPrerequisite {
     BLUETOOTH_OFF,

@@ -93,13 +93,27 @@
     <string name="tab_chats">Чаты</string>
     <string name="tab_settings">Настройки</string>
 
-    <!-- Stage placeholders -->
-    <string name="placeholder_next_stage">Следующий этап</string>
-    <string name="chats_placeholder_headline">Здесь появятся ваши переписки</string>
-    <string name="chats_placeholder_body">После первого подключения диалоги сохранятся на устройстве. История останется доступной, даже когда собеседник не рядом.</string>
-    <string name="chats_chip_local">Локальная история</string>
-    <string name="chats_chip_reconnect">Автоподключение</string>
-    <string name="chats_chip_voice">Голосовые звонки</string>
+    <!-- Chats -->
+    <string name="chats_subtitle">История хранится на этом устройстве</string>
+    <string name="chats_empty_title">Здесь появятся ваши переписки</string>
+    <string name="chats_empty_body">После первого подключения диалоги сохранятся на устройстве. История останется доступной, даже когда собеседник не рядом.</string>
+    <string name="chats_no_messages">Сообщений пока нет</string>
+    <string name="chats_cd_open">Открыть чат с %1$s</string>
+    <string name="chats_unread_description">Непрочитанных сообщений: %1$d</string>
+
+    <!-- Chat -->
+    <string name="chat_title_fallback">Чат</string>
+    <string name="chat_status_online">Подключено</string>
+    <string name="chat_status_offline">Нет подключения</string>
+    <string name="chat_empty_title">Сообщений пока нет</string>
+    <string name="chat_empty_body">Отправьте сообщение, пока оба телефона подключены. Сообщения идут напрямую через Bluetooth или Wi-Fi Direct.</string>
+    <string name="chat_input_hint">Сообщение</string>
+    <string name="chat_offline_hint">Нет подключения. Сообщение можно отправить, когда собеседник рядом и подключён.</string>
+    <string name="chat_cd_send">Отправить сообщение</string>
+    <string name="chat_cd_sending">Отправляется</string>
+    <string name="chat_cd_sent">Отправлено</string>
+    <string name="chat_cd_delivered">Доставлено</string>
+    <string name="chat_cd_failed">Не отправлено</string>
 
     <!-- Nearby -->
     <string name="nearby_status_permission">Нужен доступ</string>

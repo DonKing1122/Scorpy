@@ -5,7 +5,10 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStoreFile
-import com.scorpy.app.data.chat.NoOpChatHistoryRepository
+import androidx.room.Room
+import com.scorpy.app.data.chat.ChatDao
+import com.scorpy.app.data.chat.RoomChatHistoryRepository
+import com.scorpy.app.data.chat.ScorpyDatabase
 import com.scorpy.app.data.locale.AppCompatLocaleManager
 import com.scorpy.app.data.nearby.GmsNearbyTransport
 import com.scorpy.app.data.nearby.NearbyRepositoryImpl
@@ -21,6 +24,9 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -40,7 +46,21 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideChatHistoryRepository(impl: NoOpChatHistoryRepository): ChatHistoryRepository = impl
+    fun provideDatabase(@ApplicationContext context: Context): ScorpyDatabase =
+        Room.databaseBuilder(context, ScorpyDatabase::class.java, "scorpy.db").build()
+
+    @Provides
+    @Singleton
+    fun provideChatDao(database: ScorpyDatabase): ChatDao = database.chatDao()
+
+    @Provides
+    @Singleton
+    fun provideChatHistoryRepository(impl: RoomChatHistoryRepository): ChatHistoryRepository = impl
+
+    @Provides
+    @Singleton
+    @ApplicationScope
+    fun provideApplicationScope(): CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     @Provides
     @Singleton

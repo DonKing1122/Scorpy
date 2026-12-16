@@ -1,5 +1,6 @@
 package com.scorpy.app.ui.main
 
+import android.net.Uri
 import androidx.annotation.StringRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
@@ -52,13 +53,21 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.scorpy.app.R
+import com.scorpy.app.ui.chats.ChatScreen
+import com.scorpy.app.ui.chats.ChatsScreen
 import com.scorpy.app.ui.nearby.NearbyScreen
 import com.scorpy.app.ui.settings.SettingsScreen
+
+private const val CHAT_ROUTE = "chat/{conversationId}"
+private const val CHAT_ROUTE_PREFIX = "chat/"
+private const val CHAT_ARG_CONVERSATION_ID = "conversationId"
 
 enum class MainTab(
     val route: String,
@@ -91,6 +100,7 @@ fun MainShell() {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
+    val showBottomBar = currentRoute?.startsWith(CHAT_ROUTE_PREFIX) != true
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -98,18 +108,20 @@ fun MainShell() {
         // Horizontal cutout insets are handled here; top insets belong to each screen's app bar.
         contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal),
         bottomBar = {
-            ScorpyBottomBar(
-                currentRoute = currentRoute,
-                onTabSelected = { tab ->
-                    navController.navigate(tab.route) {
-                        popUpTo(navController.graph.findStartDestination().id) {
-                            saveState = true
+            if (showBottomBar) {
+                ScorpyBottomBar(
+                    currentRoute = currentRoute,
+                    onTabSelected = { tab ->
+                        navController.navigate(tab.route) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
                         }
-                        launchSingleTop = true
-                        restoreState = true
-                    }
-                },
-            )
+                    },
+                )
+            }
         },
     ) { innerPadding ->
         NavHost(
@@ -124,7 +136,21 @@ fun MainShell() {
             popExitTransition = { fadeOut(tween(160)) },
         ) {
             composable(MainTab.NEARBY.route) { NearbyScreen() }
-            composable(MainTab.CHATS.route) { ChatsPlaceholderScreen() }
+            composable(MainTab.CHATS.route) {
+                ChatsScreen(
+                    onOpenChat = { conversationId ->
+                        navController.navigate("chat/${Uri.encode(conversationId)}")
+                    },
+                )
+            }
+            composable(
+                route = CHAT_ROUTE,
+                arguments = listOf(
+                    navArgument(CHAT_ARG_CONVERSATION_ID) { type = NavType.StringType },
+                ),
+            ) {
+                ChatScreen(onBack = { navController.popBackStack() })
+            }
             composable(MainTab.SETTINGS.route) { SettingsScreen() }
         }
     }

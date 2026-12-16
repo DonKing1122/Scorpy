@@ -93,13 +93,27 @@
     <string name="tab_chats">Chats</string>
     <string name="tab_settings">Settings</string>
 
-    <!-- Stage placeholders -->
-    <string name="placeholder_next_stage">Next stage</string>
-    <string name="chats_placeholder_headline">Your chats will appear here</string>
-    <string name="chats_placeholder_body">After your first connection, conversations are saved on this device. History stays available even when the other person is out of range.</string>
-    <string name="chats_chip_local">Local history</string>
-    <string name="chats_chip_reconnect">Auto-reconnect</string>
-    <string name="chats_chip_voice">Voice calls</string>
+    <!-- Chats -->
+    <string name="chats_subtitle">History stays on this device</string>
+    <string name="chats_empty_title">Your chats will appear here</string>
+    <string name="chats_empty_body">After your first connection, conversations are saved on this device. History stays available even when the other person is out of range.</string>
+    <string name="chats_no_messages">No messages yet</string>
+    <string name="chats_cd_open">Open chat with %1$s</string>
+    <string name="chats_unread_description">Unread messages: %1$d</string>
+
+    <!-- Chat -->
+    <string name="chat_title_fallback">Chat</string>
+    <string name="chat_status_online">Connected</string>
+    <string name="chat_status_offline">Not connected</string>
+    <string name="chat_empty_title">No messages yet</string>
+    <string name="chat_empty_body">Send a message while both phones are connected. Messages go directly over Bluetooth or Wi-Fi Direct.</string>
+    <string name="chat_input_hint">Message</string>
+    <string name="chat_offline_hint">Not connected. Messages can be sent when the person is nearby and connected.</string>
+    <string name="chat_cd_send">Send message</string>
+    <string name="chat_cd_sending">Sending</string>
+    <string name="chat_cd_sent">Sent</string>
+    <string name="chat_cd_delivered">Delivered</string>
+    <string name="chat_cd_failed">Not sent</string>
 
     <!-- Nearby -->
     <string name="nearby_status_permission">Access needed</string>

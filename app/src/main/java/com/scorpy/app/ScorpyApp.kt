@@ -1,7 +1,18 @@
 package com.scorpy.app
 
 import android.app.Application
+import com.scorpy.app.data.chat.ChatSessionManager
 import dagger.hilt.android.HiltAndroidApp
+import javax.inject.Inject
 
 @HiltAndroidApp
-class ScorpyApp : Application()
+class ScorpyApp : Application() {
+
+    @Inject
+    lateinit var chatSessionManager: ChatSessionManager
+
+    override fun onCreate() {
+        super.onCreate()
+        chatSessionManager.start()
+    }
+}

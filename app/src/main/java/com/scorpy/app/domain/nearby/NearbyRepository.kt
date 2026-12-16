@@ -14,10 +14,16 @@ interface NearbyRepository {
     val state: StateFlow<NearbyState>
     val events: SharedFlow<NearbyEvent>
 
+    /** Payload bytes received from connected endpoints. */
+    val payloads: SharedFlow<NearbyPayload>
+
     fun start(nickname: String, avatarColorArgb: Int)
     fun stop()
     fun connect(endpointId: String)
     fun acceptConnection(endpointId: String)
     fun rejectConnection(endpointId: String)
     fun disconnect(endpointId: String)
+
+    /** Sends bytes to a connected endpoint. [onResult] reports whether Nearby accepted the payload. */
+    fun sendPayload(endpointId: String, bytes: ByteArray, onResult: (success: Boolean) -> Unit)
 }

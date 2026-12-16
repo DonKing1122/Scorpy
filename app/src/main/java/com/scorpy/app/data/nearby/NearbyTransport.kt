@@ -17,6 +17,8 @@ interface NearbyTransport {
     fun acceptConnection(endpointId: String, onResult: (success: Boolean, statusCode: Int) -> Unit)
     fun rejectConnection(endpointId: String)
     fun disconnect(endpointId: String)
+
+    fun sendPayload(endpointId: String, bytes: ByteArray, onResult: (success: Boolean) -> Unit)
 }
 
 interface NearbyTransportListener {
@@ -30,4 +32,5 @@ interface NearbyTransportListener {
     )
     fun onConnectionResult(endpointId: String, isSuccess: Boolean, statusCode: Int)
     fun onDisconnected(endpointId: String)
+    fun onPayloadReceived(endpointId: String, bytes: ByteArray)
 }

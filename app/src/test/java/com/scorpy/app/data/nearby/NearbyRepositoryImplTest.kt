@@ -5,6 +5,7 @@ import com.scorpy.app.domain.model.AvatarPalette
 import com.scorpy.app.domain.nearby.NEARBY_SERVICE_ID
 import com.scorpy.app.domain.nearby.NearbyEvent
 import com.scorpy.app.domain.nearby.NearbyNameCodec
+import com.scorpy.app.domain.nearby.NearbyPayload
 import com.scorpy.app.domain.nearby.NearbyPeer
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -85,6 +86,14 @@ class NearbyRepositoryImplTest {
 
         override fun disconnect(endpointId: String) {
             disconnected += endpointId
+        }
+
+        val sentPayloads = mutableListOf<Pair<String, ByteArray>>()
+        var payloadSucceeds = true
+
+        override fun sendPayload(endpointId: String, bytes: ByteArray, onResult: (Boolean) -> Unit) {
+            sentPayloads += endpointId to bytes
+            onResult(payloadSucceeds)
         }
     }
 
@@ -366,6 +375,34 @@ class NearbyRepositoryImplTest {
 
         assertTrue(repository.state.value.connectedPeers.isEmpty())
         assertEquals(listOf<NearbyEvent>(NearbyEvent.Disconnected(bob)), events)
+    }
+
+    @Test
+    fun `payloads are forwarded both ways only for connected endpoints`() = runTest {
+        val (repository, transport) = newRepository()
+        val received = mutableListOf<NearbyPayload>()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+            repository.payloads.collect { received += it }
+        }
+        repository.start("Ann", AvatarPalette.DEFAULT_COLOR)
+        val bytes = "hello".encodeToByteArray()
+
+        var sendResult: Boolean? = null
+        repository.sendPayload("ep-1", bytes) { sendResult = it }
+        assertEquals(false, sendResult)
+        assertTrue(transport.sentPayloads.isEmpty())
+
+        repository.connectBothSides(transport)
+        transport.listener?.onPayloadReceived("ep-1", bytes)
+
+        assertEquals(1, received.size)
+        assertEquals("ep-1", received.single().endpointId)
+        assertTrue(bytes.contentEquals(received.single().bytes))
+
+        repository.sendPayload("ep-1", bytes) { sendResult = it }
+        assertEquals(true, sendResult)
+        assertEquals("ep-1", transport.sentPayloads.single().first)
+        assertTrue(bytes.contentEquals(transport.sentPayloads.single().second))
     }
 
     @Test

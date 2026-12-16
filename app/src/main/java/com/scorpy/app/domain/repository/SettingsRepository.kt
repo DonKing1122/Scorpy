@@ -15,4 +15,7 @@ interface SettingsRepository {
     suspend fun setNotificationsEnabled(enabled: Boolean)
     suspend fun setSoundEnabled(enabled: Boolean)
     suspend fun setVibrationEnabled(enabled: Boolean)
+
+    /** Returns the stable random device id used to recognize chats with the same phone. */
+    suspend fun ensureDeviceId(): String
 }

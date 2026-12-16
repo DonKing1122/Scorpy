@@ -5,6 +5,7 @@ import com.scorpy.app.domain.nearby.NEARBY_SERVICE_ID
 import com.scorpy.app.domain.nearby.NearbyConnectionRequest
 import com.scorpy.app.domain.nearby.NearbyEvent
 import com.scorpy.app.domain.nearby.NearbyNameCodec
+import com.scorpy.app.domain.nearby.NearbyPayload
 import com.scorpy.app.domain.nearby.NearbyPeer
 import com.scorpy.app.domain.nearby.NearbyRepository
 import com.scorpy.app.domain.nearby.NearbyState
@@ -38,6 +39,9 @@ class NearbyRepositoryImpl @Inject constructor(
 
     private val _events = MutableSharedFlow<NearbyEvent>(extraBufferCapacity = 32)
     override val events: SharedFlow<NearbyEvent> = _events.asSharedFlow()
+
+    private val _payloads = MutableSharedFlow<NearbyPayload>(extraBufferCapacity = 64)
+    override val payloads: SharedFlow<NearbyPayload> = _payloads.asSharedFlow()
 
     private var active = false
     private var generation = 0
@@ -73,6 +77,10 @@ class NearbyRepositoryImpl @Inject constructor(
 
         override fun onDisconnected(endpointId: String) {
             handleDisconnected(endpointId)
+        }
+
+        override fun onPayloadReceived(endpointId: String, bytes: ByteArray) {
+            handlePayloadReceived(endpointId, bytes)
         }
     }
 
@@ -180,6 +188,22 @@ class NearbyRepositoryImpl @Inject constructor(
         }
         transport.disconnect(endpointId)
         _events.tryEmit(NearbyEvent.Disconnected(peer))
+    }
+
+    override fun sendPayload(endpointId: String, bytes: ByteArray, onResult: (success: Boolean) -> Unit) {
+        val connected = synchronized(this) {
+            _state.value.connectedPeers.any { it.endpointId == endpointId }
+        }
+        if (!connected || bytes.isEmpty()) {
+            onResult(false)
+            return
+        }
+        transport.sendPayload(endpointId, bytes, onResult)
+    }
+
+    private fun handlePayloadReceived(endpointId: String, bytes: ByteArray) {
+        if (bytes.isEmpty()) return
+        _payloads.tryEmit(NearbyPayload(endpointId, bytes))
     }
 
     @Synchronized
